@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Cuenta regresiva</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; padding: 24px;
+      display: grid; place-items: center;
+      background: radial-gradient(ellipse at top, #263a62, #101827 65%);
+      color: #fff; font-family: system-ui, sans-serif; text-align: center;
+    }
+    main { width: min(900px, 100%); }
+    h1 { font-size: clamp(1.5rem, 5vw, 3rem); }
+    #contador { font-size: clamp(2.5rem, 12vw, 7rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+    #zona { opacity: .8; }
+    #sorpresa { display: none; width: 100%; max-height: 82vh; object-fit: contain; border-radius: 18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="cuenta">
+      <h1>Falta para el 11 de diciembre a las 19:00</h1>
+      <div id="contador" aria-live="off">Cargando…</div>
+      <p id="zona">Hora de Chile continental · America/Santiago</p>
+    </section>
+    <img id="sorpresa" src="sorpresa.svg" alt="¡Llegó la hora!">
+  </main>
+  <script>
+    // Instante objetivo: 11 dic 2026, 19:00 en Chile continental (UTC−3 en esa fecha).
+    // Todos los visitantes llegan al mismo instante, independientemente de su país.
+    const objetivo = new Date("2026-12-11T19:00:00-03:00");
+    const contador = document.querySelector("#contador");
+    const cuenta = document.querySelector("#cuenta");
+    const sorpresa = document.querySelector("#sorpresa");
+
+    function actualizar() {
+      const restante = objetivo.getTime() - Date.now();
+      if (restante <= 0) {
+        cuenta.hidden = true;
+        sorpresa.style.display = "block";
+        return;
+      }
+      const total = Math.floor(restante / 1000);
+      const dias = Math.floor(total / 86400);
+      const horas = Math.floor((total % 86400) / 3600);
+      const minutos = Math.floor((total % 3600) / 60);
+      const segundos = total % 60;
+      contador.textContent = `${dias}d ${String(horas).padStart(2, "0")}:${String(minutos).padStart(2, "0")}:${String(segundos).padStart(2, "0")}`;
+    }
+    actualizar();
+    setInterval(actualizar, 1000);
+  </script>
+</body>
+</html>
